@@ -6,7 +6,9 @@
 
 **実際に稼働しているFirebaseプロジェクトは`tasogare-diary-project`の1つのみ**（`web/.env.local`・`worker/wrangler.jsonc`の`vars.FIREBASE_PROJECT_ID`で確認）。dev/staging/prodの環境分離は行っていない。ローカル開発も本番相当のこの1プロジェクトに対して行う。
 
-`.firebaserc`には`staging`/`prod`のプロジェクトエイリアス（`tasogare-diary-staging`/`tasogare-diary-prod`）が定義されているが、**対応するFirebaseプロジェクト自体が作成されておらず未使用**。同様に`worker/wrangler.jsonc`の`env.staging`はコメントアウトされたサンプルのままで有効化されていない。将来、実際に環境分離が必要になった時点で、これらの雛形を使って個別プロジェクトを作成する想定（下表はその際の設計イメージ。実在するものではない）。
+`.firebaserc`には`staging`/`prod`のプロジェクトエイリアス（`tasogare-diary-staging`/`tasogare-diary-prod`）が定義されているが、**対応するFirebaseプロジェクト自体が作成されておらず未使用**。同様に`worker/wrangler.jsonc`の`env.staging`はコメントアウトされたサンプルのままで有効化されていない。将来、実際に環境分離が必要になった時点で、これらの雛形を使って個別プロジェクトを作成する想定（下表はその際の設計イメージ。実在するものではない）。**実際に稼働中の`tasogare-diary-project`には`default`エイリアスを追加済み**（2026-07-28。以前はエイリアス自体が無く、`--project`指定を忘れると意図しないプロジェクト（未作成の`staging`/`prod`）を操作しようとしてエラーになる、または将来別名を追加した際に誤操作する余地があったための対策）。
+
+**Firestoreセキュリティルールのデプロイ状況（2026-07-28）**: `firestore.rules`（uidスコープの本人限定read/write）は元々リポジトリには存在していたが、実際の`tasogare-diary-project`へは一度もデプロイされておらず、Firebase既定の「テストモード」ルール（全世界に公開・作成から30日で自動失効）のままだった。Firebaseから「4日後にクライアントアクセスが拒否される」という警告メールが届いたことを契機に、`npx firebase-tools deploy --only firestore:rules --project tasogare-diary-project`でリポジトリの`firestore.rules`を実際にデプロイし解消した。**今後`firestore.rules`を変更した場合も、コミットするだけでは本番へ反映されない（別途デプロイが必要）ことに注意**。
 
 | 環境 | 用途 | Firebase プロジェクト | AI API |
 |---|---|---|---|
