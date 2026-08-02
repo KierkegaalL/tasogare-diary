@@ -1,5 +1,6 @@
 {
   "projects": {
+    "default": "tasogare-diary-project",
     "staging": "tasogare-diary-staging",
     "prod": "tasogare-diary-prod"
   }
